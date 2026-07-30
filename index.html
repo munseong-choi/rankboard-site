@@ -1,116 +1,219 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RankBoard — 개인정보처리방침 · Privacy Policy</title>
+<title>RankBoard — Ranking boards for your club</title>
+<meta name="description" content="Turn your club's rankings into one beautiful image — in under a minute. Rank changes calculated automatically. No ads, no account, everything stays on your phone.">
+<meta property="og:title" content="RankBoard — Ranking boards for your club">
+<meta property="og:description" content="Turn your club's rankings into one beautiful image — in under a minute.">
+<meta property="og:image" content="https://munseong-choi.github.io/rankboard-site/img/en_01_board.png">
+<link rel="icon" type="image/png" href="img/icon_512.png">
 <style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-dark: #12294d;
+    --gold: #C9A227;
+    --ink: #1c2333;
+    --paper: #f7f8fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-         max-width: 720px; margin: 0 auto; padding: 24px 20px 64px;
-         line-height: 1.7; color: #1c2333; }
-  h1 { font-size: 1.5rem; border-bottom: 3px solid #1B3A6B; padding-bottom: 10px; }
-  h2 { font-size: 1.15rem; margin-top: 2.2em; color: #1B3A6B; }
-  h3 { font-size: 1rem; margin-top: 1.6em; }
-  .lang-switch { background: #eef1f8; border-radius: 10px; padding: 10px 14px;
-                 font-size: 0.95rem; }
-  .muted { color: #667; font-size: 0.9rem; }
-  hr { border: none; border-top: 1px solid #d8dce8; margin: 3em 0; }
+         color: var(--ink); background: #fff; line-height: 1.65; }
+  a { color: var(--navy); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* language toggle */
+  .lang-ko, body.ko .lang-en { display: none; }
+  body.ko .lang-ko { display: revert; }
+  .langbar { position: absolute; top: 16px; right: 20px; z-index: 2; }
+  .langbar button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.4);
+    border-radius: 20px; padding: 4px 14px; margin-left: 6px; cursor: pointer; font-size: .85rem; }
+  .langbar button.on { background: #fff; color: var(--navy); font-weight: 700; }
+
+  /* hero */
+  header { position: relative; background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+           color: #fff; text-align: center; padding: 72px 20px 56px; }
+  header img.icon { width: 96px; height: 96px; border-radius: 22px;
+                    box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  header h1 { font-size: 2.4rem; margin-top: 18px; letter-spacing: .5px; }
+  header p.tag { font-size: 1.2rem; margin-top: 10px; color: #dfe6f5; max-width: 560px;
+                 margin-left: auto; margin-right: auto; }
+  .gold-rule { width: 72px; height: 4px; background: var(--gold); border-radius: 2px; margin: 22px auto; }
+  .store-badge { display: inline-block; margin-top: 6px; background: var(--gold); color: var(--navy-dark);
+                 font-weight: 700; padding: 12px 28px; border-radius: 28px; font-size: 1rem; }
+  .store-note { margin-top: 10px; font-size: .85rem; color: #b9c4dc; }
+
+  /* screenshots */
+  .shots { background: var(--paper); padding: 48px 0; }
+  .shots .row { display: flex; gap: 18px; overflow-x: auto; padding: 4px 20px 12px;
+                scroll-snap-type: x mandatory; }
+  .shots img { height: 480px; border-radius: 14px; box-shadow: 0 6px 18px rgba(20,35,70,.18);
+               scroll-snap-align: center; flex: 0 0 auto; }
+
+  /* features */
+  section.features { padding: 56px 0; }
+  h2.sec { text-align: center; font-size: 1.6rem; color: var(--navy); margin-bottom: 8px; }
+  p.sec-sub { text-align: center; color: #566; margin-bottom: 36px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card { background: var(--paper); border-radius: 14px; padding: 22px 20px; }
+  .card .emoji { font-size: 1.7rem; }
+  .card h3 { font-size: 1.05rem; margin: 8px 0 6px; color: var(--navy); }
+  .card p { font-size: .95rem; color: #445; }
+
+  /* pricing */
+  section.pricing { background: var(--navy); color: #fff; padding: 56px 0; text-align: center; }
+  section.pricing h2 { font-size: 1.6rem; }
+  .price-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px; max-width: 640px; margin: 32px auto 0; text-align: left; }
+  .pcard { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+           border-radius: 14px; padding: 22px; }
+  .pcard h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 10px; }
+  .pcard ul { list-style: none; }
+  .pcard li { padding: 4px 0 4px 24px; position: relative; font-size: .95rem; }
+  .pcard li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .pricing .keep { margin-top: 26px; font-size: .95rem; color: #cdd8ee; max-width: 560px;
+                   margin-left: auto; margin-right: auto; }
+
+  footer { padding: 36px 20px 48px; text-align: center; font-size: .9rem; color: #667; }
+  footer a { margin: 0 10px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.9rem; }
+    .shots img { height: 380px; }
+  }
 </style>
 </head>
 <body>
 
-<h1>RankBoard</h1>
-<p class="lang-switch">개인정보처리방침 (한국어) · <a href="#en">Privacy Policy (English)</a></p>
+<header>
+  <div class="langbar">
+    <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+    <button id="btn-ko" onclick="setLang('ko')">한국어</button>
+  </div>
+  <img class="icon" src="img/icon_512.png" alt="RankBoard app icon">
+  <h1>RankBoard</h1>
+  <p class="tag lang-en">Turn your club's rankings into one beautiful image — in under a minute.</p>
+  <p class="tag lang-ko">우리 모임 순위표, 1분 만에 이미지 한 장으로.</p>
+  <div class="gold-rule"></div>
+  <span class="store-badge lang-en">Coming soon on Google Play</span>
+  <span class="store-badge lang-ko">Google Play 출시 예정</span>
+  <p class="store-note lang-en">Android · Free to try · No ads</p>
+  <p class="store-note lang-ko">Android · 무료 체험 · 광고 없음</p>
+</header>
 
-<h2 id="ko">개인정보처리방침</h2>
-<p class="muted">시행일: 2026-07-27</p>
+<div class="shots">
+  <div class="row lang-en">
+    <img src="img/en_01_board.png" alt="Finished ranking board with automatic rank changes" loading="lazy">
+    <img src="img/en_02_edit.png" alt="Drag and drop rank editing" loading="lazy">
+    <img src="img/en_04_dark.png" alt="Dark premium template" loading="lazy">
+    <img src="img/en_05_templates.png" alt="13 board templates" loading="lazy">
+  </div>
+  <div class="row lang-ko">
+    <img src="img/kr_01_board.png" alt="변동이 자동 표시된 완성 순위표" loading="lazy">
+    <img src="img/kr_02_edit.png" alt="드래그로 순위 편집" loading="lazy">
+    <img src="img/kr_04_dark.png" alt="다크 프리미엄 템플릿" loading="lazy">
+    <img src="img/kr_05_templates.png" alt="템플릿 13종" loading="lazy">
+  </div>
+</div>
 
-<p>RankBoard(이하 "앱")는 이용자의 개인정보를 수집하지 않습니다.</p>
+<section class="features">
+  <div class="wrap">
+    <h2 class="sec lang-en">Made for the person who runs the club</h2>
+    <h2 class="sec lang-ko">모임을 이끄는 사람을 위해 만들었습니다</h2>
+    <p class="sec-sub lang-en">Golf societies · bowling leagues · gaming nights · book clubs · any group that meets regularly</p>
+    <p class="sec-sub lang-ko">골프 모임 · 볼링 리그 · 게임 모임 · 독서 모임 · 정기적으로 모이는 모든 모임</p>
+    <div class="grid">
+      <div class="card lang-en"><span class="emoji">🖐️</span><h3>Rankings you decide</h3>
+        <p>No scoring formulas, no handicap math. Just drag names into the order you want. You're the organizer — you make the call.</p></div>
+      <div class="card lang-en"><span class="emoji">📈</span><h3>Rank changes, calculated for you</h3>
+        <p>Save each round, and the next one automatically shows who moved up, who dropped, and who's new. No more comparing old screenshots by hand.</p></div>
+      <div class="card lang-en"><span class="emoji">👑</span><h3>Your own tiers, your own style</h3>
+        <p>Name your tiers whatever you like and pick any emoji. Four ready-made sets included — Fantasy, Medals, Sports, and Simple.</p></div>
+      <div class="card lang-en"><span class="emoji">🎨</span><h3>13 board templates</h3>
+        <p>From a gold-crest award board to dark premium, neon arcade, and newspaper styles. Every template is open from your very first board.</p></div>
+      <div class="card lang-en"><span class="emoji">🛡️</span><h3>Your club's logo on it</h3>
+        <p>Upload your club's symbol and it appears on every board you export. Your group's rankings, with your group's identity.</p></div>
+      <div class="card lang-en"><span class="emoji">🔒</span><h3>Private by design, no ads ever</h3>
+        <p>Everything stays on your phone. No account, no sign-up, no cloud — and not a single ad, at any time.</p></div>
 
-<h3>1. 수집하는 정보</h3>
-<p>앱은 어떠한 개인정보도 수집·전송·저장하지 않습니다.</p>
-<ul>
-  <li>회원가입, 로그인, 계정이 없습니다.</li>
-  <li>서버가 없으며, 앱은 네트워크로 데이터를 전송하지 않습니다.</li>
-  <li>광고가 없으며, 광고 식별자를 사용하지 않습니다.</li>
-  <li>분석(애널리틱스) 도구를 사용하지 않습니다.</li>
-</ul>
+      <div class="card lang-ko"><span class="emoji">🖐️</span><h3>순위는 직접 정합니다</h3>
+        <p>복잡한 점수 계산도, 핸디캡 산정도 없습니다. 이름을 끌어서 원하는 순서로 놓으면 끝입니다.</p></div>
+      <div class="card lang-ko"><span class="emoji">📈</span><h3>변동은 자동으로 계산됩니다</h3>
+        <p>회차를 저장해두면 다음 회차에서 누가 오르고 내려갔는지 ▲▼가 자동 표시됩니다. 지난 순위표를 하나씩 대조할 필요가 없습니다.</p></div>
+      <div class="card lang-ko"><span class="emoji">👑</span><h3>계급은 원하는 대로</h3>
+        <p>등급 이름을 자유롭게 정하고 이모지를 골라 붙이세요. 판타지·메달·스포츠·심플 4가지 기본 세트 제공.</p></div>
+      <div class="card lang-ko"><span class="emoji">🎨</span><h3>템플릿 13종</h3>
+        <p>골드 크레스트 시상표부터 다크 프리미엄, 네온 아케이드, 뉴스페이퍼 스타일까지. 처음부터 전부 열려 있습니다.</p></div>
+      <div class="card lang-ko"><span class="emoji">🛡️</span><h3>우리 모임 로고를 넣으세요</h3>
+        <p>모임 심볼을 등록하면 내보내는 순위표마다 로고가 들어갑니다. 우리 모임만의 공식 순위표가 됩니다.</p></div>
+      <div class="card lang-ko"><span class="emoji">🔒</span><h3>데이터는 내 폰에만, 광고 없음</h3>
+        <p>회원가입도, 서버 전송도 없습니다. 배너도 영상 광고도, 그 어느 때도 광고를 보지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
 
-<h3>2. 기기에 저장되는 데이터</h3>
-<p>이용자가 앱에서 입력한 모임 이름, 멤버 이름, 회차 기록, 모임 로고 이미지는
-이용자의 기기 내부 저장공간에만 저장됩니다. 이 데이터는 개발자를 포함한
-외부로 전송되지 않으며, 앱을 삭제하면 함께 삭제됩니다.</p>
+<section class="pricing">
+  <div class="wrap">
+    <h2 class="lang-en">Try the whole app first</h2>
+    <h2 class="lang-ko">먼저 다 써보고 결정하세요</h2>
+    <div class="price-cols">
+      <div class="pcard">
+        <h3 class="lang-en">Free trial</h3><h3 class="lang-ko">무료 체험</h3>
+        <ul class="lang-en">
+          <li>Your first 2 rounds, completely free</li>
+          <li>Every feature, every template unlocked</li>
+          <li>Enough to see automatic rank changes in action</li>
+        </ul>
+        <ul class="lang-ko">
+          <li>처음 회차 2개 완전 무료</li>
+          <li>모든 기능·모든 템플릿 개방</li>
+          <li>변동 자동 계산을 직접 확인</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3 class="lang-en">One single purchase</h3><h3 class="lang-ko">1회 결제</h3>
+        <ul class="lang-en">
+          <li>Unlimited rounds</li>
+          <li>Your club's name on every board</li>
+          <li>No subscription — pay once, keep it</li>
+        </ul>
+        <ul class="lang-ko">
+          <li>회차 무제한</li>
+          <li>순위표에 우리 모임 이름 표시</li>
+          <li>구독 아님 — 한 번 결제로 끝</li>
+        </ul>
+      </div>
+    </div>
+    <p class="keep lang-en">And the boards you already made stay yours to view, edit, and export — always, whether you buy or not.</p>
+    <p class="keep lang-ko">이미 만든 순위표는 결제와 상관없이 언제까지나 열람·수정·내보내기가 가능합니다.</p>
+  </div>
+</section>
 
-<h3>3. 사진 접근</h3>
-<p>모임 로고를 등록할 때 이용자가 직접 선택한 이미지 1장에만 접근하며,
-해당 이미지는 앱 내부 저장공간에 복사됩니다. 사진 라이브러리 전체를
-읽거나 전송하지 않습니다.</p>
+<footer>
+  <span class="lang-en">© 2026 RankBoard</span>
+  <span class="lang-ko">© 2026 RankBoard</span>
+  <br>
+  <a href="privacy.html" class="lang-en">Privacy Policy</a>
+  <a href="privacy.html" class="lang-ko">개인정보처리방침</a>
+  ·
+  <a href="mailto:rankboard.contact@gmail.com">rankboard.contact@gmail.com</a>
+</footer>
 
-<h3>4. 이미지 저장</h3>
-<p>이용자가 순위표 이미지를 내보내면 이미지는 이용자 기기의 갤러리에
-저장되거나, 이용자가 선택한 앱으로 공유됩니다. 이 과정에서 개발자에게
-전송되는 정보는 없습니다.</p>
-
-<h3>5. 인앱 결제</h3>
-<p>결제는 Google Play를 통해 처리됩니다. 개발자는 결제 과정에서 이용자의
-카드 정보 등 결제 수단 정보를 수집하지 않습니다. Google의 결제 정보 처리에
-관해서는 Google Play 서비스 약관 및 Google 개인정보처리방침을 참고하시기
-바랍니다.</p>
-
-<h3>6. 아동의 개인정보</h3>
-<p>앱은 개인정보를 수집하지 않으므로 아동의 개인정보도 수집하지 않습니다.</p>
-
-<h3>7. 방침의 변경</h3>
-<p>방침이 변경되는 경우 이 페이지를 통해 공지합니다.</p>
-
-<h3>8. 문의</h3>
-<p>이메일: <a href="mailto:rankboard.contact@gmail.com">rankboard.contact@gmail.com</a></p>
-
-<hr>
-
-<h2 id="en">Privacy Policy</h2>
-<p class="muted">Effective date: 2026-07-27</p>
-
-<p>RankBoard ("the app") does not collect any personal information.</p>
-
-<h3>1. Information we collect</h3>
-<p>The app does not collect, transmit, or store any personal data.</p>
-<ul>
-  <li>There is no sign-up, no login, and no account.</li>
-  <li>There is no server; the app does not send data over the network.</li>
-  <li>There are no ads and no advertising identifiers.</li>
-  <li>No analytics tools are used.</li>
-</ul>
-
-<h3>2. Data stored on your device</h3>
-<p>Club names, member names, round records, and club logo images you add are
-stored only in the app's local storage on your device. This data is never
-transmitted anywhere, including to the developer, and is deleted when you
-uninstall the app.</p>
-
-<h3>3. Photo access</h3>
-<p>When you set a club logo, the app accesses only the single image you pick,
-and copies it into the app's local storage. It does not read or transmit your
-photo library.</p>
-
-<h3>4. Exported images</h3>
-<p>When you export a ranking board, the image is saved to your device's gallery
-or shared to an app you choose. Nothing is sent to the developer.</p>
-
-<h3>5. In-app purchases</h3>
-<p>Purchases are processed by Google Play. The developer does not collect any
-payment information. Please refer to the Google Play Terms of Service and
-Google's Privacy Policy for how Google handles payment data.</p>
-
-<h3>6. Children's privacy</h3>
-<p>Since the app collects no personal information, it collects no personal
-information from children.</p>
-
-<h3>7. Changes to this policy</h3>
-<p>Any changes will be announced on this page.</p>
-
-<h3>8. Contact</h3>
-<p>Email: <a href="mailto:rankboard.contact@gmail.com">rankboard.contact@gmail.com</a></p>
+<script>
+  function setLang(l) {
+    document.body.className = l === 'ko' ? 'ko' : '';
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').className = l === 'en' ? 'on' : '';
+    document.getElementById('btn-ko').className = l === 'ko' ? 'on' : '';
+    try { localStorage.setItem('rb-lang', l); } catch (e) {}
+  }
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('rb-lang'); } catch (e) {}
+    var l = saved || ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+    setLang(l);
+  })();
+</script>
 
 </body>
 </html>
